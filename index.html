@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drum Machine</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+    }
+    #drum-machine {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    #display {
+      margin-bottom: 20px;
+      font-weight: bold;
+      min-height: 30px;
+    }
+    .drum-pad {
+      width: 80px;
+      height: 80px;
+      margin: 5px;
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      line-height: 80px;
+      font-size: 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .drum-pad:active {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<div id="drum-machine">
+  <div id="display">Press a pad or key</div>
+  
+  <div class="drum-pad" id="Heater-1">Q
+    <audio class="clip" id="Q" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-1.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Heater-2">W
+    <audio class="clip" id="W" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-2.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Heater-3">E
+    <audio class="clip" id="E" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-3.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Heater-4">A
+    <audio class="clip" id="A" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-4_1.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Clap">S
+    <audio class="clip" id="S" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-6.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Open-HH">D
+    <audio class="clip" id="D" src="https://s3.amazonaws.com/freecodecamp/drums/Dsc_Oh.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Kick-n-Hat">Z
+    <audio class="clip" id="Z" src="https://s3.amazonaws.com/freecodecamp/drums/Kick_n_Hat.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Kick">X
+    <audio class="clip" id="X" src="https://s3.amazonaws.com/freecodecamp/drums/RP4_KICK_1.mp3"></audio>
+  </div>
+  <div class="drum-pad" id="Closed-HH">C
+    <audio class="clip" id="C" src="https://s3.amazonaws.com/freecodecamp/drums/Cev_H2.mp3"></audio>
+  </div>
+</div>
+
+<script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+<script>
+  const display = document.getElementById('display');
+
+  function playSound(pad) {
+    const audio = pad.querySelector('audio');
+    audio.currentTime = 0;
+    audio.play();
+    display.textContent = pad.id;
+  }
+
+  // Click event
+  document.querySelectorAll('.drum-pad').forEach(pad => {
+    pad.addEventListener('click', () => playSound(pad));
+  });
+
+  // Keyboard event
+  document.addEventListener('keydown', e => {
+    const key = e.key.toUpperCase();
+    const pad = document.querySelector(`.drum-pad audio[id="${key}"]`)?.parentElement;
+    if (pad) playSound(pad);
+  });
+</script>
+
+</body>
+</html>
